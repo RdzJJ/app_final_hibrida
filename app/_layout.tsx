@@ -6,7 +6,7 @@ import 'react-native-reanimated';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export const unstable_settings = {
-  anchor: '(tabs)',
+  anchor: 'index',
 };
 
 export default function RootLayout() {
@@ -15,10 +15,47 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
+        <Stack.Screen 
+          name="index" 
+          options={{ 
+            headerShown: false,
+            animationEnabled: false,
+          }} 
+        />
+        <Stack.Screen 
+          name="home" 
+          options={{ 
+            headerShown: false,
+            animationEnabled: true,
+            gestureEnabled: false,
+          }} 
+        />
+        <Stack.Screen 
+          name="game" 
+          options={{ 
+            headerShown: false,
+            animationEnabled: true,
+            gestureEnabled: false,
+          }} 
+        />
+        <Stack.Screen 
+          name="highscores" 
+          options={{ 
+            headerShown: false,
+            animationEnabled: true,
+          }} 
+        />
+        <Stack.Screen 
+          name="credits" 
+          options={{ 
+            headerShown: false,
+            animationEnabled: true,
+          }} 
+        />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
       </Stack>
-      <StatusBar style="auto" />
+      <StatusBar style="light" />
     </ThemeProvider>
   );
 }
